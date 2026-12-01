@@ -9,7 +9,7 @@ template <typename T>
 struct Node {
   T _data;
   Node* _next;
-  Node(const T& value) : _data(value), _next(nullptr) {}
+  explicit Node(const T& value) : _data(value), _next(nullptr) {}
 };
 
 template <typename T>
