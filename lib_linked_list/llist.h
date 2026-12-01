@@ -3,4 +3,27 @@
 #ifndef LIB_LINKED_LIST_LLIST_H_
 #define LIB_LINKED_LIST_LLIST_H_
 
+#include <iostream>
+
+template <typename T>
+struct Node {
+  T _data;
+  Node* _next;
+  Node(const T& value) : _data(value), _next(nullptr) {}
+};
+
+template <typename T>
+class LinkedList {
+ private:
+  Node<T>* _head;
+  size_t _size;
+ public:
+  LinkedList();
+  ~LinkedList();
+
+  void push_front(const T& val);
+  void push_front(T&& val);
+  void push_back(const T& val);
+  void pop_front();
+};
 #endif  // LIB_LINKED_LIST_LLIST_H_
