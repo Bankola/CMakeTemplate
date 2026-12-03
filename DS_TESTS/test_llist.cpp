@@ -15,7 +15,7 @@ TEST(LinkedListTest, push_front) {
   list.push_front(10);
   list.push_front(11);
   list.push_front(12);
-  
+
   EXPECT_EQ(list.get_size(), 3);
 
   Node<int>* cur = list.get_head();
