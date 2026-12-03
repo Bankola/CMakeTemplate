@@ -27,6 +27,5 @@ class LinkedList {
 
   inline size_t get_size() const noexcept { return _size; }
   inline Node<T>* get_head() const noexcept { return _head; }
-
 };
 #endif  // LIB_LINKED_LIST_LLIST_H_
