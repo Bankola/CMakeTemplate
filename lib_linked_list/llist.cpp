@@ -1,8 +1,9 @@
 // Copyright 2026 Ivan Trushkov
 
 #include "../lib_linked_list/llist.h"
-#include <utility>
+
 #include <iostream>
+#include <utility>
 
 template <typename T>
 LinkedList<T>::LinkedList() {

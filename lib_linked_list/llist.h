@@ -7,78 +7,76 @@
 
 template <typename T>
 struct Node {
-    T _data;
-    Node* _next;
-    explicit Node(const T& value) : _data(value), _next(nullptr) {}
+  T _data;
+  Node* _next;
+  explicit Node(const T& value) : _data(value), _next(nullptr) {}
 };
 
 template <typename T>
 class LinkedList {
-private:
-    Node<T>* _head;
-    size_t _size;
-public:
-    class Iterator {
-    private:
-        Node<T>* _node;
-    public:
-        Iterator(Node<T>* node = nullptr) : _node(node) {}
+ private:
+  Node<T>* _head;
+  size_t _size;
 
-        T& operator*() { return _node->_data; }
+ public:
+  class Iterator {
+   private:
+    Node<T>* _node;
 
-        Iterator& operator=(const Iterator& other) {
-            _node = other._node;
-            return *this;
-        }
+   public:
+    explicit Iterator(Node<T>* node = nullptr) : _node(node) {}
 
-        bool operator==(const Iterator& other) {
-            return _node == other._node;
-        }
+    T& operator*() { return _node->_data; }
 
-        bool operator!=(const Iterator& other) {
-            return _node != other._node;
-        }
+    Iterator& operator=(const Iterator& other) {
+      _node = other._node;
+      return *this;
+    }
 
-        Iterator& operator++() {
-            if (_node) {
-                _node = _node->_next;
-                return *this;
-            }
-        }
+    bool operator==(const Iterator& other) { return _node == other._node; }
 
-        Iterator& operator++(int) {
-            Iterator tmp = *this;
-            if (_node) {
-                _node = _node->_next;
-                return tmp;
-            }
-        }
+    bool operator!=(const Iterator& other) { return _node != other._node; }
 
-        Iterator& operator+=(size_t n) {
-            while (n > 0 && _node) {
-                _node = _node->_next;
-                --n;
-            }
-            return *this;
-        }
+    Iterator& operator++() {
+      if (_node) {
+        _node = _node->_next;
+        return *this;
+      }
+    }
 
-        Iterator operator+(size_t n) const {
-            Iterator tmp = *this;
-            tmp += n;
-            return tmp;
-        }
-    };
-    LinkedList();
+    Iterator& operator++(int) {
+      Iterator tmp = *this;
+      if (_node) {
+        _node = _node->_next;
+        return tmp;
+      }
+    }
 
-    void push_front(const T& val);
-    void push_front(T&& val);
-    void pop_front();
-    void print() const;
+    Iterator& operator+=(size_t n) {
+      while (n > 0 && _node) {
+        _node = _node->_next;
+        --n;
+      }
+      return *this;
+    }
 
-    Iterator begin() { return Iterator(_head); }
-    Iterator end() { return Iterator(nullptr); }
+    Iterator operator+(size_t n) const {
+      Iterator tmp = *this;
+      tmp += n;
+      return tmp;
+    }
+  };
+  LinkedList();
 
-    inline size_t get_size() const noexcept { return _size; }
-    inline Node<T>* get_head() const noexcept { return _head; }
+  void push_front(const T& val);
+  void push_front(T&& val);
+  void pop_front();
+  void print() const;
+
+  Iterator begin() { return Iterator(_head); }
+  Iterator end() { return Iterator(nullptr); }
+
+  inline size_t get_size() const noexcept { return _size; }
+  inline Node<T>* get_head() const noexcept { return _head; }
 };
 #endif  // LIB_LINKED_LIST_LLIST_H_
