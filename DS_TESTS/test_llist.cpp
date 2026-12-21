@@ -196,3 +196,58 @@ TEST(LinkedListTest, iterator_loop) {
   }
   EXPECT_EQ(i, 3);
 }
+
+TEST(LinkedListTest, push_back) {
+  LinkedList<int> list;
+  list.push_back(1);
+  list.push_back(2);
+  list.push_back(3);
+
+  EXPECT_EQ(list.get_size(), 3u);
+  EXPECT_EQ(list.get_head()->_data, 1);
+  EXPECT_EQ(list.get_tail()->_data, 3);
+  EXPECT_EQ(list.get_tail()->_next, nullptr);
+}
+
+TEST(LinkedListTest, tail_after_push_front_and_pop_front) {
+  LinkedList<int> list;
+  list.push_front(1);
+  EXPECT_EQ(list.get_head(), list.get_tail());
+
+  list.pop_front();
+  EXPECT_EQ(list.get_tail(), nullptr);
+  EXPECT_TRUE(list.empty());
+
+  list.push_back(2);
+  EXPECT_EQ(list.get_head(), list.get_tail());
+}
+
+TEST(LinkedListTest, clear) {
+  LinkedList<int> list;
+  list.push_back(1);
+  list.push_back(2);
+  list.clear();
+
+  EXPECT_EQ(list.get_size(), 0u);
+  EXPECT_EQ(list.get_head(), nullptr);
+  EXPECT_EQ(list.get_tail(), nullptr);
+}
+
+TEST(LinkedListTest, copy_constructor_and_assignment) {
+  LinkedList<int> a;
+  a.push_back(1);
+  a.push_back(2);
+
+  LinkedList<int> b(a);
+  *b.begin() = 100;
+  EXPECT_EQ(a.get_head()->_data, 1);
+  EXPECT_NE(a.get_head(), b.get_head());
+
+  LinkedList<int> c;
+  c.push_back(9);
+  c = a;
+  c.pop_front();
+  EXPECT_EQ(a.get_size(), 2u);
+  EXPECT_EQ(c.get_size(), 1u);
+  EXPECT_EQ(c.get_tail()->_data, 2);
+}

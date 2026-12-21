@@ -13,23 +13,24 @@ TEST(DLinkedListTest, init_constructor) {
 
 TEST(DLinkedListTest, push_front) {
   DLinkedList<int> list;
+
   list.push_front(10);
   list.push_front(11);
   list.push_front(12);
 
-  EXPECT_EQ(list.get_size(), 3u);
+  ASSERT_EQ(list.get_size(), 3u);
+  ASSERT_NE(list.get_head(), nullptr);
+  ASSERT_NE(list.get_tail(), nullptr);
 
-  Node<int>* cur = list.get_head();
-  EXPECT_EQ(cur->_data, 12);
-  EXPECT_EQ(cur->_prev, nullptr);
-  cur = cur->_next;
-  EXPECT_EQ(cur->_data, 11);
-  EXPECT_EQ(cur->_prev->_data, 12);
-  cur = cur->_next;
-  EXPECT_EQ(cur->_data, 10);
-  EXPECT_EQ(cur->_prev->_data, 11);
-  EXPECT_EQ(cur->_next, nullptr);
-  EXPECT_EQ(list.get_tail(), cur);
+  EXPECT_EQ(list.get_head()->_data, 12);
+  EXPECT_EQ(list.get_head()->_prev, nullptr);
+
+  EXPECT_EQ(list.get_head()->_next->_data, 11);
+  EXPECT_EQ(list.get_head()->_next->_prev, list.get_head());
+
+  EXPECT_EQ(list.get_tail()->_data, 10);
+  EXPECT_EQ(list.get_tail()->_next, nullptr);
+  EXPECT_EQ(list.get_tail()->_prev->_data, 11);
 }
 
 TEST(DLinkedListTest, push_back) {

@@ -112,7 +112,7 @@ class DLinkedList {
   ~DLinkedList();
 
   void push_front(const T& val);
-  explicit void push_front(T&& val);
+  void push_front(T&& val);
   void push_back(const T& val);
   void push_back(T&& val);
   void pop_front();

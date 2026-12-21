@@ -14,6 +14,9 @@ add_subdirectory(lib_stack_on_massive)
 add_subdirectory(lib_disjoint_set_union)
 add_subdirectory(lib_linked_list)
 add_subdirectory(lib_double_linked_list)
+add_subdirectory(lib_stack_on_list)
+add_subdirectory(lib_queue_on_list)
+add_subdirectory(lib_multistack)
 
 option(BTEST "build test?" ON)
 

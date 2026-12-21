@@ -43,6 +43,7 @@ void DLinkedList<T>::clear() {
 template <typename T>
 void DLinkedList<T>::push_front(const T& val) {
   Node<T>* newNode = new Node<T>(val);
+  newNode->_prev = nullptr;
   newNode->_next = _head;
   if (_head) {
     _head->_prev = newNode;
@@ -56,6 +57,7 @@ void DLinkedList<T>::push_front(const T& val) {
 template <typename T>
 void DLinkedList<T>::push_front(T&& val) {
   Node<T>* newNode = new Node<T>(std::move(val));
+  newNode->_prev = nullptr;
   newNode->_next = _head;
   if (_head) {
     _head->_prev = newNode;
