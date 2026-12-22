@@ -1,6 +1,8 @@
 // Copyright 2026 Ivan Trushkov
 #include <gtest/gtest.h>
 
+#include <algorithm>
+
 #include "../lib_double_linked_list/dllist.h"
 
 TEST(DLinkedListTest, init_constructor) {

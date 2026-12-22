@@ -32,7 +32,7 @@ class DLinkedList {
                      // list.end(); -> --it;
 
    public:
-    Iterator(Node<T>* node = nullptr, Node<T>* tail = nullptr)
+    explicit Iterator(Node<T>* node = nullptr, Node<T>* tail = nullptr)
         : _node(node), _tail(tail) {}
 
     T& operator*() { return _node->_data; }

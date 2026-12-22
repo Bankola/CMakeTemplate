@@ -1,7 +1,7 @@
 // Copyright 2026 Ivan Trushkov
 
-#ifndef LIB_STACK_ON_LIST_STACK_H_
-#define LIB_STACK_ON_LIST_STACK_H_
+#ifndef LIB_QUEUE_ON_LIST_LQUEUE_H_
+#define LIB_QUEUE_ON_LIST_LQUEUE_H_
 
 #include <cstddef>
 #include <stdexcept>
@@ -23,4 +23,4 @@ class TStackOnList {
   T& top();
   void clear();
 };
-#endif  // LIB_STACK_ON_LIST_STACK_H_
+#endif  // LIB_QUEUE_ON_LIST_LQUEUE_H_

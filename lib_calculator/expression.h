@@ -1,0 +1,6 @@
+// Copyright 2026 Ivan Trushkov
+
+#ifndef LIB_CALCULATOR_EXPRESSION_H_
+#define LIB_CALCULATOR_EXPRESSION_H_
+
+#endif  // LIB_CALCULATOR_EXPRESSION_H_

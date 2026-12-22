@@ -1,7 +1,7 @@
 // Copyright 2026 Ivan Trushkov
 
-#ifndef LIB_QUEUE_ON_LIST_QUEUE_H_
-#define LIB_QUEUE_ON_LIST_QUEUE_H_
+#ifndef LIB_QUEUE_ON_LIST_LQUEUE_H_
+#define LIB_QUEUE_ON_LIST_LQUEUE_H_
 
 #include <cstddef>
 #include <stdexcept>
@@ -24,4 +24,4 @@ class TQueueOnList {
   T& back();
   void clear();
 };
-#endif  // LIB_QUEUE_ON_LIST_QUEUE_H_
+#endif  // LIB_QUEUE_ON_LIST_LQUEUE_H_
