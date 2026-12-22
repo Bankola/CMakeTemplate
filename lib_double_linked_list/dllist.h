@@ -28,7 +28,8 @@ class DLinkedList {
   class Iterator {
    private:
     Node<T>* _node;
-    Node<T>* _tail;
+    Node<T>* _tail;  // без этого были бы ошибки в данном случае //it =
+                     // list.end(); -> --it;
 
    public:
     Iterator(Node<T>* node = nullptr, Node<T>* tail = nullptr)
@@ -128,5 +129,4 @@ class DLinkedList {
   inline Node<T>* get_head() const noexcept { return _head; }
   inline Node<T>* get_tail() const noexcept { return _tail; }
 };
-
 #endif  // LIB_DOUBLE_LINKED_LIST_DLLIST_H_

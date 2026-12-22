@@ -6,7 +6,7 @@
 template <class T>
 std::size_t MultiStack<T>::check_count(std::size_t stacks_count) {
   if (stacks_count == 0) {
-    throw std::invalid_argument{"ERROR: Stacks count must be positive"};
+    throw std::invalid_argument("ERROR: Stacks count must be positive");
   }
   return stacks_count;
 }
@@ -82,7 +82,7 @@ MultiStack<T>::~MultiStack() {
 template <class T>
 void MultiStack<T>::check_index(std::size_t index) const {
   if (index >= _n) {
-    throw std::out_of_range{"ERROR: Wrong stack index"};
+    throw std::out_of_range("ERROR: Wrong stack index");
   }
 }
 
@@ -115,38 +115,44 @@ bool MultiStack<T>::is_full() const noexcept {
 
 template <class T>
 void MultiStack<T>::repack(std::size_t needy) {
-  const std::size_t spare = _size - _total - 1;
+  const std::size_t spare =
+      _size - _total - 1;  // типо резерв для нуждающегося стека(про -1)
 
-  std::size_t* buf = new std::size_t[2 * _n];
+  std::size_t* buf = new std::size_t[2 * _n];  // просто по приколу решил в один
+                                               // массив запихнуть вместо двух
   std::size_t* new_caps = buf;
   std::size_t* new_starts = buf + _n;
 
   std::size_t given = 0;
-  for (std::size_t i = 0; i < _n; ++i) {
+  for (std::size_t i = 0; i < _n; ++i) {  // распределение: кому сколько ячеек
     const std::size_t share =
         _total > 0 ? spare * _counts[i] / _total : spare / _n;
     new_caps[i] = _counts[i] + share;
     given += share;
   }
-  ++new_caps[needy];
+  ++new_caps[needy];  // то самое -1, выделененное ранее для нуждающегося стека
+
   for (std::size_t i = 0, left = spare - given; left > 0;
-       i = (i + 1) % _n, --left) {
+       i = (i + 1) % _n, --left) {  // раздача остатка
     ++new_caps[i];
   }
 
   std::size_t start = 0;
-  for (std::size_t i = 0; i < _n; ++i) {
+  for (std::size_t i = 0; i < _n;
+       ++i) {  // по новым ёмкостям вычисляю новые начала стеков
     new_starts[i] = start;
     start += new_caps[i];
   }
 
-  for (std::size_t i = 0; i < _n; ++i) {
+  for (std::size_t i = 0; i < _n;
+       ++i) {  // проходка для стеков со сдвигом влево(слева направо иду)
     if (new_starts[i] < _starts[i]) {
       std::copy(_data + _starts[i], _data + _starts[i] + _counts[i],
                 _data + new_starts[i]);
     }
   }
-  for (std::size_t i = _n; i-- > 0;) {
+  for (std::size_t i = _n;
+       i-- > 0;) {  // проходка для стеков со сдвигом вправо(справа налево иду)
     if (new_starts[i] > _starts[i]) {
       std::copy_backward(_data + _starts[i], _data + _starts[i] + _counts[i],
                          _data + new_starts[i] + _counts[i]);
@@ -162,7 +168,7 @@ void MultiStack<T>::push(std::size_t index, const T& val) {
   check_index(index);
   if (_counts[index] == _caps[index]) {
     if (is_full()) {
-      throw std::out_of_range{"ERROR: Stack overflow, can't push"};
+      throw std::out_of_range("ERROR: Stack overflow, can't push");
     }
     repack(index);
   }
@@ -175,7 +181,7 @@ template <class T>
 T MultiStack<T>::pop(std::size_t index) {
   check_index(index);
   if (_counts[index] == 0) {
-    throw std::out_of_range{"ERROR: Stack underflow, can't pop"};
+    throw std::out_of_range("ERROR: Stack underflow, can't pop");
   }
   --_counts[index];
   --_total;
@@ -186,7 +192,7 @@ template <class T>
 T& MultiStack<T>::top(std::size_t index) {
   check_index(index);
   if (_counts[index] == 0) {
-    throw std::out_of_range{"ERROR: Stack is empty, no top"};
+    throw std::out_of_range("ERROR: Stack is empty, no top");
   }
   return _data[_starts[index] + _counts[index] - 1];
 }
@@ -195,7 +201,7 @@ template <class T>
 const T& MultiStack<T>::top(std::size_t index) const {
   check_index(index);
   if (_counts[index] == 0) {
-    throw std::out_of_range{"ERROR: Stack is empty, no top"};
+    throw std::out_of_range("ERROR: Stack is empty, no top");
   }
   return _data[_starts[index] + _counts[index] - 1];
 }

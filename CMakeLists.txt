@@ -17,6 +17,7 @@ add_subdirectory(lib_double_linked_list)
 add_subdirectory(lib_stack_on_list)
 add_subdirectory(lib_queue_on_list)
 add_subdirectory(lib_multistack)
+add_subdirectory(lib_calculator)
 
 option(BTEST "build test?" ON)
 

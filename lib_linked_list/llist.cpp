@@ -5,6 +5,8 @@
 #include <iostream>
 #include <utility>
 
+#include "../lib_calculator/lexem.h"
+
 template <typename T>
 LinkedList<T>::LinkedList() : _head(nullptr), _tail(nullptr), _size(0) {}
 
@@ -113,3 +115,5 @@ template class Node<int>;
 template class LinkedList<int>;
 template class Node<double>;
 template class LinkedList<double>;
+template class Node<Lexem>;
+template class LinkedList<Lexem>;

@@ -8,13 +8,13 @@
 
 template <class T>
 class MultiStack {
-  std::size_t _n;
-  std::size_t _size;
-  std::size_t _total;
+  std::size_t _n;      // number of stacks
+  std::size_t _size;   // buffer capacity
+  std::size_t _total;  // how much elements in all stacks
   T* _data;
-  std::size_t* _starts;
-  std::size_t* _caps;
-  std::size_t* _counts;
+  std::size_t* _starts;  // start of stack i
+  std::size_t* _caps;    // capacity of stack i
+  std::size_t* _counts;  // how much right now in stack i
 
   static std::size_t check_count(std::size_t stacks_count);
   void check_index(std::size_t index) const;

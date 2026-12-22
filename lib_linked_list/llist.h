@@ -11,8 +11,8 @@ template <typename T>
 struct Node {
   T _data;
   Node* _next;
-  explicit Node(const T& value) : _data(value), _next(nullptr) {}
-  explicit Node(T&& value) : _data(std::move(value)), _next(nullptr) {}
+  explicit Node(const T& value) : _data(value), _next(nullptr) {}        // copy
+  explicit Node(T&& value) : _data(std::move(value)), _next(nullptr) {}  // move
 };
 
 template <typename T>
@@ -90,6 +90,8 @@ class LinkedList {
 
   Iterator begin() { return Iterator(_head); }
   Iterator end() { return Iterator(nullptr); }
+  Iterator begin() const { return Iterator(_head); }
+  Iterator end() const { return Iterator(nullptr); }
 
   inline bool empty() const noexcept { return _size == 0; }
   inline size_t get_size() const noexcept { return _size; }
