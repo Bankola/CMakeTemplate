@@ -1,6 +1,8 @@
 // Copyright 2026 Ivan Trushkov
 #include "../lib_stack_on_list/lstack.h"
 
+#include "../lib_calculator/lexem.h"
+
 template <class T>
 bool TStackOnList<T>::is_empty() const noexcept {
   return _list.empty();
@@ -41,3 +43,4 @@ void TStackOnList<T>::clear() {
 
 template class TStackOnList<int>;
 template class TStackOnList<double>;
+template class TStackOnList<Lexem>;

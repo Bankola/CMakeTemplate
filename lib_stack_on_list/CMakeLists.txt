@@ -1,1 +1,2 @@
 create_project_lib(LibStackList)
+target_link_libraries(LibStackList LinkedList)
