@@ -1,1 +1,2 @@
-create_executable_project(LibCalculator)
+create_project_lib(LibCalculator)
+target_link_libraries(LibCalculator LinkedList LibStackList)
