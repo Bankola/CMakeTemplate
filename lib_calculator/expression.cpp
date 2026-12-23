@@ -5,6 +5,8 @@
 #include <cmath>
 #include <limits>
 #include <stdexcept>
+#include <string>
+#include <utility>
 
 #include "../lib_calculator/parser.h"
 #include "../lib_stack_on_list/lstack.h"
