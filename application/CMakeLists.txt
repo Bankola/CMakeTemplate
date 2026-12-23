@@ -1,0 +1,2 @@
+create_executable_project(ApplicationForCalc)
+target_link_libraries(ApplicationForCalc LibCalculator)
